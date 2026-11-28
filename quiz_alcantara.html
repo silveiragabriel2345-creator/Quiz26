@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#135c50">
+<title>Quiz de Alcântara — Maranhão</title>
+<style>
+  :root{--green:#135c50;--green2:#237969;--cream:#fffaf0;--gold:#f1bd55;--ink:#24312e;--muted:#65736f;--line:#dce7df;--good:#176b45;--bad:#a43d36}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:linear-gradient(150deg,#e8f3e9 0%,#fff8e9 55%,#f5e8d4 100%);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);display:flex;justify-content:center;padding:24px 14px}
+  .wrap{width:min(720px,100%);margin:auto}
+  .card{background:var(--cream);border:1px solid rgba(19,92,80,.12);border-radius:24px;padding:clamp(22px,5vw,42px);box-shadow:0 18px 55px rgba(38,77,62,.14)}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;background:#e6f1e8;color:var(--green);font-weight:750;font-size:.85rem;padding:7px 12px;border-radius:99px}
+  h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1.05;margin:18px 0 10px;color:var(--green);letter-spacing:-.04em}
+  .intro{font-size:1.05rem;color:var(--muted);line-height:1.6;margin:0 0 24px}
+  .decor{font-size:2.1rem;letter-spacing:.2rem}
+  .startbox{text-align:center;padding:12px 0 4px}
+  button{font:inherit;cursor:pointer}
+  .primary{border:0;background:var(--green);color:white;padding:13px 22px;border-radius:13px;font-weight:750;font-size:1rem;box-shadow:0 5px 0 #0d473e;transition:transform .12s,box-shadow .12s}
+  .primary:hover{background:var(--green2);transform:translateY(-1px);box-shadow:0 6px 0 #0d473e}
+  .primary:active{transform:translateY(3px);box-shadow:0 2px 0 #0d473e}
+  .topline{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--muted);font-size:.93rem;font-weight:700;margin-bottom:10px}
+  .track{height:10px;background:#e5ece5;border-radius:99px;overflow:hidden;margin-bottom:26px}
+  .bar{height:100%;width:0;background:linear-gradient(90deg,#237969,#7ca95b);border-radius:inherit;transition:width .3s ease}
+  .question{font-size:clamp(1.25rem,4vw,1.65rem);line-height:1.35;margin:0 0 20px;color:#203b34}
+  .answers{display:grid;gap:11px}
+  .answer{width:100%;text-align:left;border:2px solid var(--line);background:#fff;border-radius:14px;padding:14px 16px;color:var(--ink);font-size:1rem;line-height:1.4;transition:border-color .15s,background .15s,transform .15s}
+  .answer:hover:not(:disabled){border-color:#87b59e;background:#f4faf4;transform:translateY(-1px)}
+  .answer:focus-visible,.primary:focus-visible,.secondary:focus-visible{outline:3px solid #eab94e;outline-offset:3px}
+  .answer.correct{border-color:#6eb28c;background:#e8f6ec;color:#145b3b;font-weight:700}
+  .answer.wrong{border-color:#d9897e;background:#fff0ed;color:#87352d}
+  .answer:disabled{cursor:default}
+  .feedback{margin-top:17px;padding:14px 16px;border-radius:13px;line-height:1.55}
+  .feedback.good{background:#e8f6ec;color:#145b3b}
+  .feedback.bad{background:#fff0ed;color:#87352d}
+  .feedback strong{display:block;margin-bottom:3px}
+  .actions{display:flex;justify-content:flex-end;margin-top:18px}
+  .secondary{border:1px solid var(--green);color:var(--green);background:transparent;padding:11px 18px;border-radius:12px;font-weight:750}
+  .secondary:hover{background:#eaf3eb}
+  .result{text-align:center}
+  .result .score{font-size:clamp(3rem,14vw,5.4rem);font-weight:850;color:var(--green);line-height:1;margin:14px 0}
+  .result h2{font-size:1.6rem;margin:10px 0;color:var(--green)}
+  .result p{color:var(--muted);line-height:1.6;margin:8px auto 20px;max-width:480px}
+  .sources{margin-top:18px;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:.83rem;line-height:1.55}
+  .sources summary{cursor:pointer;font-weight:700;color:var(--green)}
+  .sources ul{padding-left:20px}
+  .sources a{color:#135c50}
+  .note{font-size:.78rem;color:var(--muted);margin-top:14px}
+  [hidden]{display:none!important}
+  @media(max-width:460px){body{padding:12px 10px}.card{border-radius:19px}.topline{font-size:.84rem}.answer{padding:13px 14px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<section class="card" aria-live="polite">
+  <div class="decor" aria-hidden="true">🏛️ 🌊 🚀</div>
+  <span class="eyebrow">📍 Maranhão • Brasil</span>
+  <h1>Quiz de Alcântara</h1>
+  <p class="intro">Quanto você sabe sobre a história, o patrimônio e as comunidades de Alcântara? Responda 8 perguntas e descubra sua pontuação!</p>
+
+  <div id="welcome" class="startbox">
+    <button class="primary" id="start">Começar o quiz</button>
+    <p class="note">Escolha uma resposta por pergunta. No final, você pode jogar de novo.</p>
+  </div>
+
+  <div id="game" hidden>
+    <div class="topline"><span id="counter">Pergunta 1 de 8</span><span id="scoreLive">⭐ 0 pontos</span></div>
+    <div class="track" aria-label="Progresso"><div class="bar" id="bar"></div></div>
+    <h2 class="question" id="question"></h2>
+    <div class="answers" id="answers"></div>
+    <div id="feedback" class="feedback" hidden></div>
+    <div class="actions"><button class="secondary" id="next" hidden>Próxima pergunta →</button></div>
+  </div>
+
+  <div id="result" class="result" hidden>
+    <div class="decor" aria-hidden="true" id="resultIcon">🎉</div>
+    <h2 id="resultTitle">Mandou bem!</h2>
+    <div class="score" id="finalScore">0/8</div>
+    <p id="resultText"></p>
+    <button class="primary" id="again">Jogar de novo</button>
+  </div>
+
+  <details class="sources">
+    <summary>Fontes e notas</summary>
+    <p>As respostas usam informações publicadas pelo Iphan e por órgãos do Governo Federal. Os nomes de vacinas e os dados das comunidades são mantidos conforme as fontes.</p>
+    <ul>
+      <li><a href="https://www.gov.br/iphan/pt-br/superintendencias/maranhao/patrimonio-material" target="_blank" rel="noopener">Iphan — Patrimônio Material no Maranhão</a></li>
+      <li><a href="https://www.gov.br/mda/pt-br/noticias/2024/09/acordo-historico-em-alcantara-entrega-de-titulos-de-dominio-as-comunidades-quilombolas-marca-avanco-na-politica-de-titulacao" target="_blank" rel="noopener">Ministério do Desenvolvimento Agrário — território quilombola de Alcântara (2024)</a></li>
+      <li><a href="https://rnp.br/programas-e-projetos/centro-de-lancamento-de-alcantara/" target="_blank" rel="noopener">RNP — Centro de Lançamento de Alcântara</a></li>
+    </ul>
+    <p class="note">Este quiz funciona offline; os links das fontes precisam de internet.</p>
+  </details>
+</section>
+</main>
+<script>
+(() => {
+  const questions = [
+    {q:'Em qual estado brasileiro fica Alcântara?',a:['Pará','Maranhão','Piauí','Ceará'],correct:1,why:'Alcântara é um município do Maranhão, na região Nordeste do Brasil.'},
+    {q:'Em que ano o conjunto arquitetônico e urbanístico de Alcântara foi tombado pelo Iphan?',a:['1822','1889','1948','2004'],correct:2,why:'O Iphan informa que o tombamento aconteceu em 1948.'},
+    {q:'Qual órgão federal protegeu o conjunto histórico de Alcântara?',a:['Iphan','Ibama','Inmetro','Funai'],correct:0,why:'O Iphan é o Instituto do Patrimônio Histórico e Artístico Nacional.'},
+    {q:'A área tombada de Alcântara preserva principalmente que tipo de patrimônio?',a:['Um conjunto de arquitetura e paisagem histórica','Uma estação de esqui','Uma floresta de araucárias','Um bairro de prédios modernos'],correct:0,why:'O tombamento reconhece o conjunto arquitetônico, urbanístico e paisagístico da cidade.'},
+    {q:'Segundo o Iphan, aproximadamente quantos imóveis existem na área tombada de Alcântara?',a:['40','100','400','4.000'],correct:2,why:'O Iphan informa que há aproximadamente 400 imóveis na área tombada.'},
+    {q:'Qual atividade econômica ajudou a formar a riqueza histórica da região, segundo o Iphan?',a:['Cultivo e exportação de algodão','Extração de ouro em larga escala','Produção de café no século XX','Extração de borracha'],correct:0,why:'O Iphan destaca a economia agroexportadora, especialmente ligada ao algodão.'},
+    {q:'O território quilombola de Alcântara reúne comunidades com fortes laços com quê?',a:['Sua história, cultura e território','Uma estação espacial estrangeira','Uma única atividade turística','A indústria automobilística'],correct:0,why:'As comunidades quilombolas têm uma história e uma relação próprias com seu território. O reconhecimento e a titulação são importantes para esses direitos.'},
+    {q:'Que atividade importante para o programa espacial brasileiro tem um centro em Alcântara?',a:['Lançamento de foguetes e veículos espaciais','Fabricação de aviões comerciais','Treinamento de astronautas para a Lua','Observação de vulcões'],correct:0,why:'O Centro de Lançamento de Alcântara é uma estrutura brasileira dedicada a atividades de lançamento espacial.'}
+  ];
+  const $ = id => document.getElementById(id);
+  let index=0, score=0, locked=false;
+  function showQuestion(){
+    locked=false;
+    const item=questions[index];
+    $('counter').textContent=`Pergunta ${index+1} de ${questions.length}`;
+    $('scoreLive').textContent=`⭐ ${score} ${score===1?'ponto':'pontos'}`;
+    $('bar').style.width=`${(index/questions.length)*100}%`;
+    $('question').textContent=item.q;
+    $('answers').replaceChildren();
+    $('feedback').hidden=true;
+    $('next').hidden=true;
+    item.a.forEach((text,i)=>{
+      const b=document.createElement('button');
+      b.className='answer';b.type='button';b.textContent=text;
+      b.addEventListener('click',()=>choose(i));
+      $('answers').appendChild(b);
+    });
+  }
+  function choose(choice){
+    if(locked)return;
+    locked=true;
+    const item=questions[index];
+    const buttons=[...$('answers').children];
+    buttons.forEach((b,i)=>{b.disabled=true;if(i===item.correct)b.classList.add('correct');if(i===choice&&choice!==item.correct)b.classList.add('wrong')});
+    const right=choice===item.correct;
+    if(right)score++;
+    $('scoreLive').textContent=`⭐ ${score} ${score===1?'ponto':'pontos'}`;
+    $('feedback').className=`feedback ${right?'good':'bad'}`;
+    $('feedback').innerHTML=`<strong>${right?'✅ Isso mesmo!':'💡 Quase! A resposta certa está destacada.'}</strong>${item.why}`;
+    $('feedback').hidden=false;
+    $('next').textContent=index===questions.length-1?'Ver resultado →':'Próxima pergunta →';
+    $('next').hidden=false;
+    $('bar').style.width=`${((index+1)/questions.length)*100}%`;
+  }
+  function finish(){
+    $('game').hidden=true;$('result').hidden=false;
+    $('finalScore').textContent=`${score}/${questions.length}`;
+    let title,text,icon;
+    if(score===questions.length){title='Você conhece muito Alcântara!';text='Acertou todas! Compartilhe esse conhecimento e continue valorizando a história e as comunidades do município.';icon='🏆'}
+    else if(score>=5){title='Mandou bem!';text='Você já sabe bastante sobre Alcântara. As explicações podem trazer mais algumas curiosidades.';icon='🎉'}
+    else {title='Boa descoberta!';text='Agora você já aprendeu algumas coisas novas sobre Alcântara. Que tal jogar mais uma vez?';icon='🌱'}
+    $('resultTitle').textContent=title;$('resultText').textContent=text;$('resultIcon').textContent=icon;
+  }
+  $('start').addEventListener('click',()=>{$('welcome').hidden=true;$('result').hidden=true;$('game').hidden=false;index=0;score=0;showQuestion()});
+  $('next').addEventListener('click',()=>{if(index<questions.length-1){index++;showQuestion()}else finish()});
+  $('again').addEventListener('click',()=>{$('result').hidden=true;$('game').hidden=false;index=0;score=0;showQuestion()});
+})();
+</script>
+</body>
+</html>
